@@ -1,14 +1,15 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
-import dev.nextftc.hardware.actuators.NextMotor;
+import com.pedropathing.ivy.Command;
 
-public class intake {
+import dev.nextftc.hardware.actuators.NextMotor;
+import dev.nextftc.robot.Mechanism;
+
+public class Intake implements Mechanism {
     NextMotor intakeMotor = new NextMotor("intakeMotor");
 
-    public void scoopBallsMotor(float control){
-
-        intakeMotor.setThrottle(control);
-
+    public Command scoopBallsMotor(float control) {
+        return instant(() -> intakeMotor.setThrottle(control));
     }
 
 }
